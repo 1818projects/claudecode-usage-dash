@@ -1,0 +1,13 @@
+{
+  "name": "claudecode-usage-dash",
+  "version": "0.1.0",
+  "description": "Local dashboard for Claude Code token usage, equivalent API spend and savings tips, read from Claude Code session logs.",
+  "license": "MIT",
+  "bin": { "claudecode-usage-dash": "bin/claudecode-usage-dash.js" },
+  "scripts": {
+    "start": "node bin/claudecode-usage-dash.js --open",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": { "node": ">=18" },
+  "files": ["bin", "src", "public"]
+}

@@ -1,0 +1,20 @@
+# Run the dashboard on an always-on machine with Docker: docker compose up -d
+# It shows the snapshots your devices push. See docs/sync.md.
+services:
+  claudecode-usage-dash:
+    image: node:22-alpine
+    user: "${CC_UID:-1000}:${CC_GID:-1000}"    # needs read access to both folders below
+    working_dir: /app
+    command: ["node", "bin/claudecode-usage-dash.js", "--no-local"]
+    environment:
+      CC_TOKEN_DASH_SYNC_DIR: /data
+      CC_TOKEN_DASH_HOST: 0.0.0.0        # listen inside the container; the port mapping decides who can reach it
+      CC_TOKEN_DASH_PORT: "3737"
+      CC_TOKEN_DASH_REFRESH: 5m          # how often to re-read the snapshots (e.g. 1m, 5m, 15m, 1h)
+      HOME: /tmp
+    volumes:
+      - .:/app:ro
+      - ${CC_SNAPSHOTS:?Set CC_SNAPSHOTS to the folder your devices push to}:/data:ro
+    ports:
+      - "3737:3737"                      # use "127.0.0.1:3737:3737" to allow only this machine
+    restart: unless-stopped

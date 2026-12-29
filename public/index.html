@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code token usage</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="viz-root">
+  <header class="top">
+    <div>
+      <h1>Claude Code token usage</h1>
+      <p class="sub" id="source-line">Loading session logs…</p>
+    </div>
+    <div class="top-actions">
+      <button id="refresh" type="button" title="Re-read session logs">Refresh</button>
+      <button id="theme" type="button" title="Switch light/dark">Theme: auto</button>
+    </div>
+  </header>
+
+  <nav class="filters" aria-label="Filters">
+    <div class="seg" role="group" aria-label="Time range" id="range">
+      <button data-v="week">Week</button><button data-v="month">Month</button><button data-v="year">Year</button><button data-v="all">All</button>
+    </div>
+    <label>Project <select id="f-project"></select></label>
+    <label>Model <select id="f-model"></select></label>
+    <label id="f-device-wrap">Device <select id="f-device"></select></label>
+    <label class="check"><input type="checkbox" id="f-sub" checked> Include subagents</label>
+    <div class="seg" role="group" aria-label="Metric" id="metric">
+      <button data-v="cost">Est. API cost</button><button data-v="tokens">All tokens</button><button data-v="output">Output tokens</button>
+    </div>
+  </nav>
+
+  <section class="kpis" id="kpis" aria-label="Totals"></section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2 id="heat-title">Daily activity</h2>
+      <div class="legend-scale" id="heat-legend"></div>
+    </div>
+    <div class="heat-wrap" id="heatmap"></div>
+    <p class="hint" id="day-banner" hidden></p>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2 id="bars-title">Daily usage by token type</h2>
+      <div class="legend" id="bars-legend"></div>
+    </div>
+    <div id="bars" class="bars"></div>
+    <details class="table-view">
+      <summary>Show as table</summary>
+      <div id="daily-table"></div>
+    </details>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Where to economize</h2><span class="hint">Estimates from the selected range and filters</span></div>
+    <div id="insights" class="insights"></div>
+  </section>
+
+  <div class="grid2">
+    <section class="card"><div class="card-head"><h2>Projects</h2><span class="hint">Click a row to filter</span></div><div id="projects"></div></section>
+    <section class="card"><div class="card-head"><h2>Models</h2></div><div id="models"></div></section>
+  </div>
+
+  <section class="card" id="devices-card" hidden><div class="card-head"><h2>Devices</h2></div><div id="devices"></div></section>
+
+  <section class="card"><div class="card-head"><h2 id="sessions-title">Most expensive sessions</h2></div><div id="sessions"></div></section>
+
+  <section class="card"><div class="card-head"><h2>Tool output pulled into context</h2><span class="hint">Every tool result is re-read on each later turn of its session</span></div><div id="tools"></div></section>
+
+  <footer id="footer"></footer>
+</div>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
